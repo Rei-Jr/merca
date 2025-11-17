@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de supermercado</title>
+    <style>
+        html, body{
+            margin: 2px;
+            padding: 2px;
+            height: 100%;
+        }
+
+        body{
+            background-image: url('fotosuper.jpg');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            padding:  30px 15px;
+           background-repeat: no-repeat; 
+           display: flex;
+           flex-direction: column;
+           align-items: center;
+           justify-content: flex-start;
+           font-family: Verdana, Geneva, Tahoma, sans-serif;
+
+
+
+        }
+
+
+        h1{
+            background: linear-gradient(#80A73A,#C13A36);
+            color: #1A0B08;
+            border-radius: 15px;
+            border: 1px solid #B9B7A8 ;
+            width: 90%;
+            max-width: 250px;
+            margin: 0 auto 15px auto;
+            text-align: center;
+            padding: 10px;
+
+        }
+
+        #item{
+            background-color:#B9B7A8 ;
+            color: #000000;
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 1px solid #BFA77B ;
+            width: 80%;
+            max-width: 250px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+
+        input[type="button"]{
+            border-radius: 10px;
+            background-color: #B09067;
+            color: #595240;
+            border: 2px solid #BFA77B;
+            width: 50%;
+            max-width: 120px;
+            cursor: pointer;
+        
+        }
+
+        input[type="button"]:hover{
+            background-color: #C2CBDA;
+        }
+
+
+        #lista{
+         margin-top: 15px;
+         list-style-type: none;
+         padding: 0px;
+         max-width: 300px;
+         width: 90%;
+         
+
+        }
+
+        #lista li{
+            background-color: #BEBCAD;
+            color:#1A0B08 ;
+            padding: 8px 10px;
+            border-radius: 10px;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        #lista li button{
+            background-color: red;
+            color: #010101;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            padding: 2px 6px;
+            transition: background-color 0.3s;
+
+        }
+
+           #lista li button:hover {
+            background-color: darkred;
+        }
+             @media (max-width: 480px) {
+            h1 {
+                font-size: 18px;
+            }
+            #item {
+                width: 90%;
+            }
+            input[type="button"] {
+                width: 60%;
+            }
+        }
+    
+    </style>
+</head>
+<body onload="carregarlista()">
+    <h1>Lista de supermercado</h1>
+    <div id="super">
+        <input type="text" id="item" placeholder="Digite o item">
+        <input type="button" value="adicionar" onclick="adiciona()">
+        <ul id="lista"></ul>
+</div>
+
+<script>
+
+//Vai adiciona item
+        document.getElementById("item").addEventListener("keypress", function(e){
+            if(e.key === "Enter"){
+            adiciona()
+        }
+        })
+
+        //Salava lista no localstorage..
+
+        function salvalista(){
+            let itens = []
+            document.querySelectorAll("#lista li").forEach(li=> {
+                itens.push(li.firstChild.textContent)
+            })
+
+            localStorage.setItem("listasuper", JSON.stringify(itens))
+        }
+
+        //carregar lista ao abrir a pagina
+
+        function carregarlista(){
+            let dados = localStorage.getItem("listasuper")
+            if(dados){
+                let itens = JSON.parse(dados)
+                itens.forEach(item => adicionaitem(item))
+            }
+        }
+
+    function adicionaitem(texto){
+        let lista = document.getElementById("lista")
+
+    
+            let li = document.createElement("li")
+            li.textContent = texto
+
+            let botao = document.createElement("button")
+
+            botao.textContent = "x"
+          
+
+
+            botao.onclick = function(){
+                li.remove()
+                salvalista()
+            }
+
+
+            li.appendChild(botao)
+            lista.appendChild(li)
+        }
+
+        function adiciona(){
+            let input = document.getElementById("item")
+            let texto = input.value.trim()
+            let lista = document.getElementById("lista")
+            if( texto === ""){
+                alert("Digite um item")
+            
+            }else{
+                adicionaitem(texto)
+                salvalista()
+
+                
+            input.value = ""
+            input.focus()
+            }
+        }
+        
+</script>
+
+
+</body>
+</html>
